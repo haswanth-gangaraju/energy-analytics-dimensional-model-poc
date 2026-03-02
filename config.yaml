@@ -1,0 +1,72 @@
+# Energy Analytics Dimensional Model - Configuration
+project:
+  name: "Energy Analytics Dimensional Model"
+  version: "1.0.0"
+  description: "Multi-tenant dimensional model for energy consumption and billing analytics"
+
+database:
+  path: "energy_analytics.db"
+
+sql:
+  directory: "sql"
+
+clients:
+  - id: "OVO-UK-001"
+    name: "OVO Energy UK"
+    region: "UK"
+    country: "United Kingdom"
+    tier: "enterprise"
+    meters: 4
+  - id: "AGL-AU-001"
+    name: "AGL Energy Australia"
+    region: "Australia"
+    country: "Australia"
+    tier: "enterprise"
+    meters: 3
+  - id: "ENGIE-JP-001"
+    name: "ENGIE Japan"
+    region: "Japan"
+    country: "Japan"
+    tier: "enterprise"
+    meters: 2
+  - id: "EVN-UK-002"
+    name: "Ecotricity UK"
+    region: "UK"
+    country: "United Kingdom"
+    tier: "growth"
+    meters: 2
+  - id: "MER-AU-002"
+    name: "Meridian Energy AU"
+    region: "Australia"
+    country: "Australia"
+    tier: "growth"
+    meters: 3
+
+tariffs:
+  - id: "FIXED-STD-01"
+    name: "Standard Fixed"
+    rate_type: "fixed"
+    price_per_kwh: 0.245
+    standing_charge: 0.52
+  - id: "VAR-FLEX-01"
+    name: "Flexible Variable"
+    rate_type: "variable"
+    price_per_kwh: 0.198
+    standing_charge: 0.45
+  - id: "TOU-SMART-01"
+    name: "Smart Time-of-Use"
+    rate_type: "time_of_use"
+    price_per_kwh: 0.172
+    standing_charge: 0.60
+
+data_generation:
+  start_date: "2025-01-01"
+  end_date: "2025-12-31"
+  readings_per_day: 48  # half-hourly smart meter readings
+  seed: 42
+
+quality_thresholds:
+  max_kwh_per_reading: 50.0
+  min_kwh_per_reading: 0.0
+  max_daily_kwh: 500.0
+  freshness_max_days: 2
